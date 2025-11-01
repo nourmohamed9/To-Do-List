@@ -1,0 +1,39 @@
+﻿@model TaskItem
+<p>@TempData["edit"]</p>
+<div class="container mt-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 700px;">
+        <div class="card-body">
+            <h2 class="text-center fw-bold mb-4">Edit Task</h2>
+
+            <form method="post" asp-action="EditTask" asp-controller="Home">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <!-- Title -->
+                <div class="mb-3">
+                    <label for="Title" class="form-label fw-semibold">Title:</label>
+                    <input type="text" id="Title" name="Title" value="@Model.Title" class="form-control" placeholder="Enter task title" required>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label for="Description" class="form-label fw-semibold">Description:</label>
+                    <textarea id="Description" name="Description" class="form-control" rows="4" placeholder="Enter task description">@Model.Description</textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="file" class="form-label fw-semibold">File:</label>
+                    <input type="file" id="file" name="file" value="@Model.Img" class="form-control">
+                </div>
+
+                <!-- Created Date -->
+                <div class="mb-3">
+                    <label for="CreatedDate" class="form-label fw-semibold">Created Date:</label>
+                    <input type="datetime-local" id="CreatedDate" value="@Model.CreatedDate" name="CreatedDate" class="form-control" required>
+                </div>
+
+                <!-- Save Button -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
